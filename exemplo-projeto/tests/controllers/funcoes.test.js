@@ -1,27 +1,24 @@
-import { describe, it } from 'node:test'
-import assert from 'node:assert'
+import { describe, it } from 'node:test';
+import assert from 'node:assert';
 import { imprimirVariavel, soma } from '../../controllers/funcoes.js';
 
 describe('Funções', () => {
     it('Deve somar dois números corretamente', () => {
         const resultado = soma(2, 3);
 
-        assert.equal(resultado, 5);
+        assert.strictEqual(resultado, 5);
     });
-})
 
-describe('imprimirVariavel', () => {
-    it('envia a variável para o console', () => {
-        const valoresImpressos = [];
-        const consoleOriginal = console.log;
+    it('Deve imprimir a variável no console', (t) => {
+        // preparar
+        const valor = 'Olá, mundo!';
+        const logMock = t.mock.method(console, 'log', () => {});
 
-        console.log = (valor) => valoresImpressos.push(valor);
-        try {
-            imprimirVariavel('Olá');
-        } finally {
-            console.log = consoleOriginal;
-        }
+        // execução
+        imprimirVariavel(valor);
 
-        assert.deepEqual(valoresImpressos, ['Olá']);
+        // validação
+        assert.strictEqual(logMock.mock.callCount(), 1);
+        assert.deepStrictEqual(logMock.mock.calls[0].arguments, [valor]);
     });
 });
